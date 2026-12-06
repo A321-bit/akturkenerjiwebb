@@ -13,6 +13,12 @@ export const revalidate = 86400;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const plain = (md: string) => md.replace(/[*_#>`]/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
 
+// Ürün sayfasında ilk seçili olan en ucuz seçenek; feed fiyatı sayfayla birebir aynı olmalı.
+const shownPrice = (p: { price?: number | null; options: { price?: number | null }[] }) => {
+  const o = p.options.map((x) => x.price).filter((n): n is number => n != null);
+  return o.length ? Math.min(...o) : p.price;
+};
+
 export async function GET() {
   const [products, categories] = await Promise.all([getStoreProducts(), getStoreCategories()]);
   const catName = new Map(categories.map((c) => [c.slug, c.name]));
@@ -31,7 +37,7 @@ export async function GET() {
 <g:image_link>${esc(images[0])}</g:image_link>
 ${images.slice(1, 10).map((u) => `<g:additional_image_link>${esc(u)}</g:additional_image_link>`).join("\n")}
 <g:availability>in_stock</g:availability>
-<g:price>${p.price}.00 TRY</g:price>
+<g:price>${shownPrice(p)}.00 TRY</g:price>
 <g:brand>${esc(productBrand(p))}</g:brand>
 <g:condition>new</g:condition>
 <g:identifier_exists>no</g:identifier_exists>

@@ -153,25 +153,13 @@ export default async function ProductPage({ params }: { params: Promise<{ katego
               })),
             }
           : {}),
-        ...(optionPrices.length > 1
-          ? {
-              offers: {
-                "@type": "AggregateOffer",
-                lowPrice: Math.min(...optionPrices),
-                highPrice: Math.max(...optionPrices),
-                offerCount: optionPrices.length,
-                priceCurrency: "TRY",
-                availability: "https://schema.org/InStock",
-                url,
-                seller: { "@type": "Organization", name: site.name },
-                hasMerchantReturnPolicy: RETURN_POLICY,
-              },
-            }
-          : product.price
+        // Seçenekli üründe de tek Offer: fiyat, sayfada ilk seçili (en ucuz) seçenek ve Merchant feed'deki fiyatla aynı olmalı
+        // (AggregateOffer aralığı Merchant Center'da "fiyat uyuşmazlığı" hatası veriyordu).
+        ...((optionPrices.length ? Math.min(...optionPrices) : product.price)
           ? {
               offers: {
                 "@type": "Offer",
-                price: product.price,
+                price: optionPrices.length ? Math.min(...optionPrices) : product.price,
                 priceCurrency: "TRY",
                 availability: "https://schema.org/InStock",
                 itemCondition: "https://schema.org/NewCondition",
