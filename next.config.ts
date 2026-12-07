@@ -129,6 +129,13 @@ const nextConfig: NextConfig = {
       // mesajlarına bu adres sızmıştı (usePagePath ile düzeltildi). Kopya
       // sayfa oluşmasın diye /index kalıcı olarak ana sayfaya yönlenir.
       { source: "/index", destination: "/", permanent: true },
+      // Basılı materyal QR kodları. Geçici (307): hedef değişince basılı QR aynı kalır,
+      // tarayıcı eski hedefi önbelleğe almaz. UTM ile Analytics/Clarity'de ayrı kaynak görünür.
+      {
+        source: "/qr/katalog",
+        destination: "/magaza?utm_source=katalog&utm_medium=qr&utm_campaign=basili-materyal",
+        permanent: false,
+      },
       // Yeni müstakil ev yazısı birkaç saat bu adreste yayında kaldı ve Google
       // onu sıraladı; adres değişince sıralama kaybolmasın diye yönlendirilir.
       {
