@@ -20,6 +20,7 @@ import ProductRail from "@/components/store/ProductRail";
 import ReviewForm from "@/components/store/ReviewForm";
 import Stars from "@/components/store/Stars";
 import ProductBuyBox from "@/components/store/ProductBuyBox";
+import { campaignFor } from "@/lib/store-campaign";
 import PackageCompleter from "@/components/store/PackageCompleter";
 
 // Fiyatı reklamlarda USD verilen kategoriler: ürün sayfasında TL fiyatın altında USD karşılığı da yazılır.
@@ -221,6 +222,7 @@ export default async function ProductPage({ params }: { params: Promise<{ katego
               whatsappNumber={site.contact.whatsappNumber}
               phoneHref={site.contact.phoneHref}
               phoneDisplay={site.contact.phoneDisplay}
+              campaign={campaignFor(product.slug)}
             />
           </div>
         </section>

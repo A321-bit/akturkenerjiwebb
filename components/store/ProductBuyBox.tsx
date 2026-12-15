@@ -7,6 +7,7 @@ import { formatTL, type StoreProductOption } from "@/lib/store";
 import { OrderLegalNote } from "@/components/store/SalesTerms";
 import TrackedContactLink from "@/components/TrackedContactLink";
 import { trackMetaProduct } from "@/lib/meta-pixel";
+import CampaignCountdown from "@/components/store/CampaignCountdown";
 
 // Ürün sayfasındaki fiyat ve sipariş kutusu. Seçenekli üründe (ör. kablo
 // uzunluğu, montaj setinde panel sayısı) seçilen seçeneğin fiyatı gösterilir ve
@@ -22,6 +23,7 @@ export default function ProductBuyBox({
   whatsappNumber,
   phoneHref,
   phoneDisplay,
+  campaign,
 }: {
   productId: number;
   name: string;
@@ -34,6 +36,8 @@ export default function ProductBuyBox({
   whatsappNumber: string;
   phoneHref: string;
   phoneDisplay: string;
+  /** Süreli kampanya varsa geri sayım gösterilir. */
+  campaign?: { end: string; label: string };
 }) {
   const cheapest = options.reduce(
     (best, o, i) => (o.price != null && (best < 0 || o.price < (options[best].price ?? Infinity)) ? i : best),
@@ -57,6 +61,7 @@ export default function ProductBuyBox({
 
   return (
     <div className="mt-5 rounded-2xl border border-line bg-paper-raised p-5">
+      {campaign && <CampaignCountdown end={campaign.end} label={campaign.label} />}
       {options.length > 0 && (
         <div className="mb-4">
           <p className="text-[13px] font-semibold text-slate">Seçenek</p>
