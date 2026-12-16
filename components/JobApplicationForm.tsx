@@ -33,7 +33,7 @@ export default function JobApplicationForm() {
     setError("");
     setStatus("sending");
     try {
-      let cvUrl: string | null = null;
+      let cvPath: string | null = null;
       if (cvFile) {
         const urlRes = await fetch("/api/job-application/upload-url", {
           method: "POST",
@@ -44,16 +44,16 @@ export default function JobApplicationForm() {
         if (!urlRes.ok) throw new Error(urlBody.error ?? "CV yüklenemedi.");
 
         const { error: uploadError } = await supabasePublic.storage
-          .from("media")
+          .from(urlBody.bucket)
           .uploadToSignedUrl(urlBody.path, urlBody.token, cvFile);
         if (uploadError) throw uploadError;
-        cvUrl = urlBody.publicUrl;
+        cvPath = urlBody.path;
       }
 
       const res = await fetch("/api/job-application", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, cvUrl }),
+        body: JSON.stringify({ ...values, cvPath }),
       });
       if (!res.ok) throw new Error("failed");
       setStatus("sent");
@@ -157,7 +157,10 @@ export default function JobApplicationForm() {
         </button>
       </div>
 
-      <KvkkNotice purpose="Bilgileriniz başvurunuzu değerlendirmek için işlenir." />
+      <KvkkNotice
+        className="sm:col-span-2"
+        purpose="Bilgileriniz başvurunuzu değerlendirmek için işlenir. Özgeçmişinizde sağlık, din, dernek üyeliği, sabıka kaydı gibi özel nitelikli kişisel verilere ve T.C. kimlik numaranıza yer vermeyin."
+      />
         <div className="sm:col-span-2">
         <button
           type="submit"

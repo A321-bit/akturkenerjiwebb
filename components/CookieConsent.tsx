@@ -47,7 +47,8 @@ export default function CookieConsent() {
     <div role="dialog" aria-label="Çerez tercihleri" className="fixed inset-x-0 bottom-0 z-[10000] p-3 print:hidden sm:p-4">
       <div className="mx-auto max-w-3xl rounded-2xl bg-ink p-4 text-paper shadow-[0_12px_40px_rgba(0,0,0,0.4)] sm:p-5">
         <p className="text-[13.5px] leading-relaxed text-paper/90">
-          Sitenin çalışması için gerekli olanlar dışında, siteyi iyileştirmek ve reklamlarımızı ölçmek için çerez kullanmak istiyoruz. Onay vermezseniz bu çerezler kullanılmaz.{" "}
+          Sitenin çalışması için gerekli olanlar dışında, siteyi iyileştirmek ve reklamlarımızı ölçmek için çerez kullanmak istiyoruz. Bu çerezlerin sağlayıcıları (Google, Microsoft, Meta) yurt dışındadır; onay verirseniz
+          çerez verileri yurt dışına aktarılır. Onay vermezseniz bu çerezler kullanılmaz.{" "}
           <Link href="/cerez-politikasi" className="underline">Çerez Politikası</Link>
         </p>
         {details && (

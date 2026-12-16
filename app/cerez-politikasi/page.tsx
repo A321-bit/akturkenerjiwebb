@@ -27,6 +27,7 @@ const ROWS: { group: string; rows: [string, string, string][] }[] = [
     group: "Kaynak kaydı (birinci taraf, üçüncü kişiye gönderilmez)",
     rows: [
       ["aktrk_attribution", "Siteye hangi kaynak ve sayfadan geldiğiniz; form gönderirseniz talebinize eklenir. Reklam tıklama kimliği yalnız pazarlama onayıyla kaydedilir.", "30 gün"],
+      ["aktrk_click_*, ga4_sent_* (oturum deposu)", "Aynı iletişim düğmesine yapılan tekrar tıklamaların bir kez sayılması", "Sekme kapanana kadar"],
     ],
   },
   {
@@ -51,7 +52,7 @@ export default async function CookiePolicyPage() {
     <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
       <p className="font-mono-data text-[12px] uppercase tracking-[0.16em] text-brand">Yasal</p>
       <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">Çerez Politikası</h1>
-      <p className="mt-2 text-[13px] text-slate">Son güncelleme: 1 Kasım 2026</p>
+      <p className="mt-2 text-[13px] text-slate">Son güncelleme: 16 Aralık 2026</p>
 
       <div className="prose prose-slate mt-8 max-w-none text-[15px] leading-relaxed">
         <p>
@@ -78,10 +79,21 @@ export default async function CookiePolicyPage() {
         ))}
         <p>Süreler hizmet sağlayıcıların belgelerine göre yaklaşıktır ve sağlayıcılar tarafından değiştirilebilir.</p>
 
+        <h2>Yurt dışına aktarım</h2>
+        <p>
+          Analiz ve pazarlama çerezlerinin sağlayıcıları (Google, Microsoft, Meta) yurt dışındadır. Bu çerezlere onay verdiğinizde,
+          çerezlerle toplanan veriler bu sağlayıcıların yurt dışındaki sunucularına aktarılır. Onay vermezseniz aktarım yapılmaz.
+        </p>
+
         <h2>Video ve harita</h2>
         <p>
           YouTube videoları ve Google Haritalar siz tıklamadan yüklenmez. Tıkladığınızda bu hizmetler kendi çerezlerini
           kullanabilir.
+        </p>
+        <p>
+          Hesaplayıcılardaki uydu haritası ve adres araması; Google Haritalar, Esri ve OpenStreetMap (Komoot) hizmetlerinden
+          yüklenir. Bu hizmetler çerez yazmaz; ancak harita görüntüleri ve aramaya yazdığınız adres, tarayıcınızın IP adresiyle
+          birlikte bu sağlayıcılara iletilir.
         </p>
 
         <h2>Çerez kullanmayan ölçüm</h2>

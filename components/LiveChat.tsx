@@ -198,7 +198,7 @@ export default function LiveChat({ whatsappNumber, pathname }: { whatsappNumber:
           e.preventDefault();
           send();
         }}
-        className="flex items-center gap-2 px-3 pb-3 pt-2"
+        className="flex items-center gap-2 px-3 pb-1.5 pt-2"
       >
         <input
           value={input}
@@ -212,6 +212,11 @@ export default function LiveChat({ whatsappNumber, pathname }: { whatsappNumber:
           <Send size={17} />
         </button>
       </form>
+      <p className="px-4 pb-2.5 text-[10.5px] leading-snug text-ink/50">
+        Yanıtları Google Gemini yapay zekâsı üretir; mesajlarınız bu amaçla yurt dışındaki sunuculara iletilir. Kimlik numarası, sağlık
+        bilgisi gibi kişisel veriler yazmayın.{" "}
+        <a href="/kvkk-aydinlatma-metni" target="_blank" className="underline">KVKK</a>
+      </p>
     </div>
   );
 }

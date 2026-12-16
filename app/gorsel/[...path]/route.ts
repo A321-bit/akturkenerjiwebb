@@ -8,6 +8,8 @@ const MEDYA = "https://medya.akturkenerji.com/";
 export async function GET(_req: Request, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params;
   if (!path.length || path.some((p) => p === ".." || p === ".")) return new Response("Bulunamadı", { status: 404 });
+  // İş başvurusu CV'leri kişisel veridir; görsel yolundan ve önbellekten hiçbir zaman verilmez.
+  if (path[0] === "is-basvurulari") return new Response("Bulunamadı", { status: 404 });
 
   const rel = path.map(encodeURIComponent).join("/");
   const url = MEDIA + rel;
