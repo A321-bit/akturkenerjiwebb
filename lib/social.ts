@@ -416,3 +416,63 @@ export async function runSocial(): Promise<{ facebook: number; instagram: number
   }
   return result;
 }
+
+// ───────────────────────── Çok fotoğraflı gönderi ─────────────────────────
+
+/**
+ * Albüm gönderisi: Facebook'ta çok fotoğraflı gönderi, Instagram'da kaydırmalı
+ * (carousel) gönderi olarak hemen yayınlar. Görseller kırpılmadan, verildiği
+ * gibi gider (ör. çerçeveli referans fotoğrafları). Görseller JPEG ve herkese
+ * açık https adresinde olmalı (Instagram yalnız JPEG kabul ediyor).
+ */
+export async function publishAlbum(opts: { caption: string; images: string[]; platforms: ("facebook" | "instagram")[] }) {
+  const meta = await metaAccount();
+  const out: { facebook?: string; instagram?: string; errors: string[] } = { errors: [] };
+  if (opts.platforms.includes("facebook")) {
+    try {
+      const ids: string[] = [];
+      for (const url of opts.images) {
+        const ph = await graph<{ id: string }>(`${META_PAGE_ID}/photos`, { url, published: "false", access_token: meta.pageToken }, "POST");
+        ids.push(ph.id);
+      }
+      const params: Record<string, string> = { message: opts.caption, access_token: meta.pageToken };
+      ids.forEach((id, i) => (params[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id })));
+      const post = await graph<{ id: string }>(`${META_PAGE_ID}/feed`, params, "POST");
+      out.facebook = post.id;
+    } catch (e) {
+      out.errors.push(`Facebook: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  if (opts.platforms.includes("instagram")) {
+    try {
+      if (!meta.igId) throw new Error("Instagram hesabı bağlı değil.");
+      const ready = async (id: string) => {
+        for (let i = 0; i < 15; i++) {
+          const st = await graph<{ status_code: string }>(id, { fields: "status_code", access_token: meta.pageToken });
+          if (st.status_code === "FINISHED") return;
+          if (st.status_code === "ERROR") throw new Error("Instagram görseli işleyemedi.");
+          await new Promise((r) => setTimeout(r, 2000));
+        }
+        throw new Error("Instagram görseli zamanında işlenmedi.");
+      };
+      const children: string[] = [];
+      for (const url of opts.images) {
+        const c = await graph<{ id: string }>(`${meta.igId}/media`, { image_url: url, is_carousel_item: "true", access_token: meta.pageToken }, "POST");
+        await ready(c.id);
+        children.push(c.id);
+      }
+      const parent = await graph<{ id: string }>(
+        `${meta.igId}/media`,
+        { media_type: "CAROUSEL", children: children.join(","), caption: opts.caption, access_token: meta.pageToken },
+        "POST",
+      );
+      await ready(parent.id);
+      const media = await graph<{ id: string }>(`${meta.igId}/media_publish`, { creation_id: parent.id, access_token: meta.pageToken }, "POST");
+      const info = await graph<{ permalink?: string }>(media.id, { fields: "permalink", access_token: meta.pageToken }).catch(() => ({ permalink: undefined }));
+      out.instagram = info.permalink ?? media.id;
+    } catch (e) {
+      out.errors.push(`Instagram: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  return out;
+}
