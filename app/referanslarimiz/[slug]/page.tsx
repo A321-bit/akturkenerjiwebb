@@ -89,7 +89,18 @@ export default async function ReferenceDetailPage({
       <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
         {reference.title}
       </h1>
-      <div className="prose prose-neutral mt-4 max-w-none text-[16px] leading-relaxed prose-headings:font-display prose-headings:font-semibold prose-a:text-brand prose-p:text-slate prose-li:text-slate prose-h2:mt-8 prose-h2:text-xl prose-h3:text-lg">
+      {/* Referans fotoğrafla satar: kapak, uzun açıklamanın altında değil başlığın hemen altında. */}
+      <CoverMedia
+        src={reference.image}
+        alt={reference.title}
+        label={reference.category}
+        aspect="aspect-[16/9]"
+        iconSize={72}
+        sizes="(min-width: 1152px) 1152px, 100vw"
+        preload
+        className="mt-6"
+      />
+      <div className="prose prose-neutral mt-6 max-w-none text-[16px] leading-relaxed prose-headings:font-display prose-headings:font-semibold prose-a:text-brand prose-p:text-slate prose-li:text-slate prose-h2:mt-8 prose-h2:text-xl prose-h3:text-lg">
         <MDXRemote source={reference.description ?? reference.summary} />
       </div>
       {relatedServices.length > 0 && (
@@ -113,17 +124,6 @@ export default async function ReferenceDetailPage({
           whatsappNumber={site.contact.whatsappNumber}
         />
       </div>
-
-      <CoverMedia
-        src={reference.image}
-        alt={reference.title}
-        label={reference.category}
-        aspect="aspect-[16/9]"
-        iconSize={72}
-        sizes="(min-width: 1152px) 1152px, 100vw"
-        preload
-        className="mt-8"
-      />
 
       <div className="mt-8 grid gap-5 lg:grid-cols-2">
         <div className="overflow-hidden rounded-2xl border border-line bg-paper-raised">

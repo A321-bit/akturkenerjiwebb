@@ -20,7 +20,9 @@ export default function AnimatedCounter({ value }: { value: string }) {
     }
     const [, prefix, numStr, suffix] = match;
     const target = parseFloat(numStr.replace(/\./g, "").replace(",", "."));
-    if (Number.isNaN(target)) {
+    // Yıl ("2016'dan beri") sayılmaz: sayarken "2.016" ve "438'dan beri" gibi yanlış değerler çıkıyordu.
+    const isYear = /^(19|20)\d{2}$/.test(numStr);
+    if (Number.isNaN(target) || isYear) {
       const raf = requestAnimationFrame(() => setDisplay(value));
       return () => cancelAnimationFrame(raf);
     }

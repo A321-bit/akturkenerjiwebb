@@ -128,10 +128,10 @@ export default function LiveChat({ whatsappNumber, pathname }: { whatsappNumber:
           trackEvent("click", pathname, "live_chat_open");
         }}
         aria-label="Canlı destek"
-        className="flex items-center gap-2 rounded-full bg-sun px-5 py-3.5 text-ink shadow-[0_10px_32px_rgba(0,0,0,0.35)] ring-2 ring-ink/10 transition-transform hover:scale-105"
+        className="flex items-center gap-2 rounded-full bg-sun p-3.5 text-ink shadow sm:px-5-[0_10px_32px_rgba(0,0,0,0.35)] ring-2 ring-ink/10 transition-transform hover:scale-105"
       >
         <Bot size={20} />
-        <span className="whitespace-nowrap text-[14px] font-semibold">Canlı Destek</span>
+        <span className="hidden whitespace-nowrap text-[14px] font-semibold sm:inline">Canlı Destek</span>
       </button>
     );
   }
