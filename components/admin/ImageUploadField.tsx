@@ -3,8 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ImageUp, Loader2, X } from "lucide-react";
-import { supabasePublic } from "@/lib/supabase";
-import { processImageForUpload } from "@/lib/imageProcessing";
+import { uploadAdminImage } from "@/lib/adminImageUpload";
 import { cdnThumb } from "@/lib/imageLoader";
 
 export default function ImageUploadField({
@@ -25,21 +24,9 @@ export default function ImageUploadField({
     setUploading(true);
     setError("");
     try {
-      const processed = await processImageForUpload(file, { watermark });
-      const urlRes = await fetch("/api/admin/upload", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ filename: processed.name }),
-      });
-      const urlBody = await urlRes.json().catch(() => ({}));
-      if (!urlRes.ok) throw new Error(urlBody.error ?? "Yükleme başlatılamadı.");
+      const url = await uploadAdminImage(file, { watermark });
 
-      const { error: uploadError } = await supabasePublic.storage
-        .from("media")
-        .uploadToSignedUrl(urlBody.path, urlBody.token, processed);
-      if (uploadError) throw uploadError;
-
-      onChange(urlBody.publicUrl);
+      onChange(url);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Yükleme başarısız.");
     } finally {
