@@ -45,7 +45,8 @@ export function GoogleRatingBadge({
 }
 
 export default function GoogleReviews({ data }: { data: GoogleReviewsData }) {
-  const reviews = data.reviews.slice(0, 5);
+  // 6 yorum: masaüstünde 3×2 dolu ızgara. Mobilde yana kaydırılır (uzun kart yığını olmasın).
+  const reviews = data.reviews.slice(0, 6);
 
   return (
     <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
@@ -59,25 +60,25 @@ export default function GoogleReviews({ data }: { data: GoogleReviewsData }) {
               Müşterilerimiz Google&apos;da ne diyor?
             </h2>
           </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-line bg-paper-raised px-5 py-3">
-            <span className="font-display text-3xl font-semibold">
+          <a href={data.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 self-start rounded-2xl bg-ink px-6 py-4 text-paper transition-transform hover:scale-[1.02] sm:self-auto">
+            <span className="font-display text-4xl font-semibold">
               {data.rating.toLocaleString("tr-TR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
             </span>
             <span className="flex flex-col gap-1">
-              <Stars value={data.rating} size={16} />
-              <span className="text-[12.5px] text-slate">{data.count} Google yorumu</span>
+              <Stars value={data.rating} size={18} />
+              <span className="text-[12.5px] text-slate-soft">{data.count} Google yorumu</span>
             </span>
-          </div>
+          </a>
         </div>
       </Reveal>
 
       {reviews.length > 0 && (
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {reviews.map((r, i) => (
-            <Reveal key={`${r.author}-${i}`} delay={(i % 3) * 60} className="h-full">
+            <Reveal key={`${r.author}-${i}`} delay={(i % 3) * 60} className="h-full w-[85%] shrink-0 snap-start sm:w-auto">
               <figure className="flex h-full flex-col rounded-2xl border border-line bg-paper-raised p-6">
                 <Stars value={r.rating} />
-                <blockquote className="mt-3 line-clamp-[8] text-[14.5px] leading-relaxed text-ink">
+                <blockquote className="mt-3 line-clamp-5 text-[14.5px] leading-relaxed text-ink">
                   &ldquo;{r.text}&rdquo;
                 </blockquote>
                 <figcaption className="mt-auto flex items-center gap-3 border-t border-line pt-4 text-[13px] text-slate">

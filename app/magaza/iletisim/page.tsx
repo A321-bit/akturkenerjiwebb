@@ -75,7 +75,7 @@ export default async function StoreContactPage() {
             href={orderHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[16px] font-bold text-white transition-transform hover:scale-[1.02] sm:w-fit sm:px-8"
+            className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-5 text-[16px] font-bold text-white transition-transform hover:scale-[1.02] sm:w-fit sm:px-8"
           >
             <MessageCircle size={19} fill="currentColor" />
             WhatsApp&apos;tan Sipariş Ver

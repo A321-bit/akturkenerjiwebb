@@ -7,7 +7,7 @@ import { buildMetadata, ogImagePath } from "@/lib/seo";
 import { cdnImage, cdnImageUrl } from "@/lib/imageLoader";
 import { getApprovedReviews, withRatings } from "@/lib/reviews";
 import { getGoogleReviews } from "@/lib/google-reviews";
-import GoogleReviews from "@/components/GoogleReviews";
+import GoogleReviews, { GoogleRatingBadge } from "@/components/GoogleReviews";
 import { cardProduct, discountPercent, priceLabel } from "@/lib/store";
 import { getStoreCategories, getStoreProductContent, getStoreProducts } from "@/lib/store-data";
 import { kwOf, productBrand, productGallery, productHref } from "@/lib/store-details";
@@ -200,16 +200,21 @@ export default async function ProductPage({ params }: { params: Promise<{ katego
 
           <div className="flex flex-col">
             <h1 className="font-display text-2xl font-semibold leading-tight tracking-tight sm:text-[2rem]">{product.name}</h1>
-            <a href="#yorumlar" className="mt-2 flex flex-wrap items-center gap-2 text-[13.5px] text-slate hover:text-ink">
-              <Stars value={rating?.avg ?? 0} size={16} />
-              {rating ? (
+            {/* Ürün yorumu yokken boş yıldız gösterilmez (güveni düşürüyordu); onun yerine firmanın
+                Google puanı, ürün puanı olmadığı açıkça yazılarak gösterilir. */}
+            {rating ? (
+              <a href="#yorumlar" className="mt-2 flex flex-wrap items-center gap-2 text-[13.5px] text-slate hover:text-ink">
+                <Stars value={rating.avg} size={16} />
                 <span>
                   <strong className="text-ink">{fmtRating(rating.avg)}</strong> · {rating.count} değerlendirme
                 </span>
-              ) : (
-                <span>Henüz değerlendirme yok · İlk yorumu siz yazın</span>
-              )}
-            </a>
+              </a>
+            ) : google ? (
+              <p className="mt-2 flex flex-wrap items-center gap-2 text-[13.5px] text-slate">
+                <span>Firma puanı:</span>
+                <GoogleRatingBadge data={google} tone="light" />
+              </p>
+            ) : null}
 
             <ProductBuyBox
               productId={product.id}
@@ -243,7 +248,7 @@ export default async function ProductPage({ params }: { params: Promise<{ katego
         tabs={[
           { id: "urun-aciklamasi", label: "Ürün Açıklaması" },
           { id: "teknik-datasheet", label: "Teknik Datasheet" },
-          { id: "yorumlar", label: `Yorumlar (${reviews.length})` },
+          { id: "yorumlar", label: reviews.length ? `Yorumlar (${reviews.length})` : "Yorum Yazın" },
         ]}
         panels={[
           <div

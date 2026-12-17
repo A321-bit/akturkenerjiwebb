@@ -12,15 +12,16 @@
   --ink-soft: #16223c;     /* raised panel on dark */
   --paper: #f5f6f8;        /* cool neutral light surface */
   --paper-raised: #ffffff;
-  --brand: #3f74c4;        /* logo blue — primary accent */
+  --brand: #2a6fc0;        /* logo/çerçeve mavisi (#2d7dc1 / #2f7dd1) tonu; metinde AA için koyulaştırıldı (4,7:1) */
   --brand-deep: #2c5490;   /* darker blue for hover / emphasis */
-  --sun: #eea23a;          /* warm gold — secondary "sunlight" accent for CTAs */
-  --sun-soft: #f5be6f;
+  --sun: #f7a800;          /* referans çerçevesi turuncusu — CTA zemini (koyu metinle 9:1) */
+  --sun-soft: #ffc54d;
   --volt: #2e6f6b;         /* muted teal — success / confirmation states */
   --slate: #4b5768;        /* body copy on light */
   --slate-soft: #8b93a1;
   --line: #dde1e8;         /* hairline on light */
   --line-dark: #223252;    /* hairline on dark */
+  --whatsapp: #25d366;     /* WhatsApp yeşili; tek yerden */
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -40,6 +41,7 @@
   --color-slate-soft: var(--slate-soft);
   --color-line: var(--line);
   --color-line-dark: var(--line-dark);
+  --color-whatsapp: var(--whatsapp);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-display: var(--font-space-grotesk);

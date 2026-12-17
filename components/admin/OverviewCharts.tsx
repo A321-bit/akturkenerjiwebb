@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp, Minus, Trophy } from "lucide-react";
 
 // Genel Bakış grafikleri. Tek seri grafikler: ziyaret = marka mavisi, talep/dönüşüm = altın
 // (altın açık zeminde 3:1'in altında kaldığı için her çubukta değer etiketi yazılı).
-export const BLUE = "#3f74c4";
+export const BLUE = "#2a6fc0";
 export const GOLD = "#d4861f";
 
 export type DayPoint = { day: string; value: number };

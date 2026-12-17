@@ -28,7 +28,7 @@ export function nearestIl(lat: number, lon: number): string {
   return best.ad;
 }
 
-const PIN = `<svg width="34" height="44" viewBox="0 0 34 44" xmlns="http://www.w3.org/2000/svg"><path d="M17 43s15-14.6 15-26A15 15 0 0 0 2 17c0 11.4 15 26 15 26z" fill="#3f74c4" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="17" r="5.5" fill="#fff"/></svg>`;
+const PIN = `<svg width="34" height="44" viewBox="0 0 34 44" xmlns="http://www.w3.org/2000/svg"><path d="M17 43s15-14.6 15-26A15 15 0 0 0 2 17c0 11.4 15 26 15 26z" fill="#2a6fc0" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="17" r="5.5" fill="#fff"/></svg>`;
 const VERTEX = `<span style="display:block;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #f5b301;box-shadow:0 1px 4px rgba(0,0,0,.5)"></span>`;
 const ESRI_REF = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference";
 

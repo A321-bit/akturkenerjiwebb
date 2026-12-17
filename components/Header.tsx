@@ -80,12 +80,12 @@ export default function Header({ settings }: { settings: SiteSettings }) {
           )}
         </nav>
 
-        <div className="hidden items-center gap-3 xl:flex">
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
           <QuoteModal
             label="Ücretsiz Keşif Talep Et"
             variant="sun"
             whatsappNumber={settings.contact.whatsappNumber}
-            className="!px-4 !py-2 !text-[13.5px]"
+            className="!px-4 !py-2 !text-[13.5px] whitespace-nowrap"
           />
         </div>
 

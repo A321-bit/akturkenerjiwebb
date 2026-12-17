@@ -31,7 +31,7 @@ export default async function Image() {
           }}
         >
           <span style={{ color: "#f5f6f8" }}>AKTÜRK</span>
-          <span style={{ color: "#3f74c4" }}>ENERJİ</span>
+          <span style={{ color: "#2a6fc0" }}>ENERJİ</span>
         </div>
         <div
           style={{
@@ -49,7 +49,7 @@ export default async function Image() {
             padding: "10px 28px",
             borderRadius: 999,
             border: "1px solid #223252",
-            color: "#f5be6f",
+            color: "#ffc54d",
             fontSize: 24,
             letterSpacing: 2,
             textTransform: "uppercase",

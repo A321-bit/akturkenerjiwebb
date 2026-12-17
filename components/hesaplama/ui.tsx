@@ -14,7 +14,7 @@ import { rememberCalculation } from "@/lib/whatsapp-context";
 // Hesaplayıcıların (on grid, ısı pompası, sulama) ortak parçaları: adım çubuğu, panel,
 // gezinme, il/harita seçimi, iletişim adımı ve rapor altı "sizi arayacağız" kartı.
 
-export const BLUE = "#3f74c4";
+export const BLUE = "#2a6fc0";
 export const GOLD = "#d4861f";
 export const AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 export const tl = (n: number) => `${Math.round(n).toLocaleString("tr-TR")} TL`;

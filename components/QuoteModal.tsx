@@ -33,7 +33,7 @@ const variantStyles = {
     submit: "bg-red-600 hover:bg-red-700 text-white",
   },
   sun: {
-    button: "bg-sun shadow-[0_10px_30px_-8px_rgba(238,162,58,0.6)] hover:bg-sun-soft text-ink",
+    button: "bg-sun shadow-[0_10px_30px_-8px_rgba(247,168,0,0.55)] hover:bg-sun-soft text-ink",
     accent: "text-brand",
     input: "focus:border-sun focus:ring-sun",
     submit: "bg-sun hover:bg-sun-soft text-ink",

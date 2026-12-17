@@ -107,7 +107,7 @@ export default function ProductBuyBox({
         href={whatsappLink(whatsappNumber, message)}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-5 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[16px] font-bold text-white transition-transform hover:scale-[1.02]"
+        className="mt-5 flex min-h-[54px] w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-5 text-[16px] font-bold text-white transition-transform hover:scale-[1.02]"
       >
         <MessageCircle size={19} fill="currentColor" />
         WhatsApp&apos;tan Sipariş Ver

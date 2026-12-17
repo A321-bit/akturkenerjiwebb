@@ -38,9 +38,9 @@ export default function FloatingActions({ settings }: { settings: SiteSettings }
           trackEvent("click", pathname, "whatsapp_button");
           trackGa4WhatsappClick();
         }}
-        className="flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3.5 text-white shadow-[0_10px_32px_rgba(0,0,0,0.35)] ring-2 ring-white/40 transition-transform hover:scale-105"
+        className="flex items-center gap-2 rounded-full bg-whatsapp px-5 py-3.5 text-white shadow-[0_10px_32px_rgba(0,0,0,0.35)] ring-2 ring-white/40 transition-transform hover:scale-105"
       >
-        <MessageCircle size={20} fill="white" className="text-[#25D366]" />
+        <MessageCircle size={20} fill="white" className="text-whatsapp" />
         <span className="text-[14px] font-semibold whitespace-nowrap">WhatsApp<span className="hidden sm:inline">&apos;tan Yazın</span></span>
       </a>
     </div>

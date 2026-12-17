@@ -100,128 +100,6 @@ export default async function Home() {
         <HowItWorks />
       </Reveal>
 
-      {/* WHATSAPP CTA: How It Works -> Ödeme/Garanti arası */}
-      <section className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <WhatsappCtaBanner
-            title="Anında Fizibilite Raporunu Ücretsiz Alın"
-            subtitle="Çatınıza özel üretim ve tasarruf hesabını birkaç dakika içinde WhatsApp'tan paylaşalım."
-            whatsappNumber={site.contact.whatsappNumber}
-            message="Merhaba, çatım/arazim için ücretsiz fizibilite raporu almak istiyorum."
-            buttonLabel="WhatsApp'tan Rapor İste"
-          />
-        </Reveal>
-      </section>
-
-      {/* ÖDEME / GARANTİ / STANDARTLAR */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <Reveal>
-          <p className="font-mono-data text-[12px] uppercase tracking-[0.16em] text-brand">
-            Güvenle Yatırım Yapın
-          </p>
-          <h2 className="mt-2 max-w-xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            Ödeme, garanti ve kalite güvencemiz
-          </h2>
-        </Reveal>
-        <div className="mt-8 grid gap-5 sm:grid-cols-3">
-          {[
-            {
-              icon: CreditCard,
-              title: "Kredi Kartına Taksit İmkanı",
-              text: "Anlaşmalı bankalarla kredi kartına taksit imkanı sunuyoruz; size uygun ödeme planını keşif sonrası birlikte netleştiriyoruz.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "Uzun Yıllar Ürün Garantisi",
-              text: "Kullandığımız panel ve invertörler 10+ yıla varan ürün garantisiyle geliyor; garanti süresi marka/modele göre değişebilir.",
-            },
-            {
-              icon: Award,
-              title: "Sertifikalı Ekipman",
-              text: "Panel, invertör ve batarya seçimlerimizde uluslararası kalite ve güvenlik standartlarını gözeten, garantili markaları tercih ediyoruz.",
-            },
-          ].map((item, i) => (
-            <Reveal key={item.title} delay={i * 60}>
-              <div className="h-full rounded-2xl border border-line bg-paper-raised p-6">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand/10 text-brand">
-                  <item.icon size={21} />
-                </span>
-                <h3 className="mt-4 font-display text-[15.5px] font-semibold text-ink">{item.title}</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-slate">{item.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* E-TİCARET */}
-      <section className="border-y border-line bg-paper-raised">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 py-8 text-center sm:flex-row sm:px-8 sm:text-left">
-          <div>
-            <p className="font-mono-data text-[12px] uppercase tracking-[0.16em] text-brand">
-              Mağaza
-            </p>
-            <h2 className="mt-1.5 font-display text-[19px] font-semibold tracking-tight sm:text-[21px]">
-              Hazır güneş enerjisi paketlerini online inceleyin
-            </h2>
-            <p className="mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-slate">
-              On grid, hibrit, off grid ve öztüketim paketleri; panel, invertör ve batarya. Güncel fiyatlar, kredi kartına 4 taksit ve Türkiye geneli gönderim.
-            </p>
-          </div>
-          <Link
-            href="/magaza"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[14.5px] font-semibold text-paper transition-colors hover:bg-sun hover:text-ink"
-          >
-            Mağazayı Ziyaret Edin
-            <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-        <Reveal>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono-data text-[12px] uppercase tracking-[0.16em] text-brand">
-                Hizmetlerimiz
-              </p>
-              <h2 className="mt-2 max-w-xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-                Villadan tarım arazisine, solar sektörünün her ihtiyacı
-              </h2>
-            </div>
-            <Link
-              href="/hizmetlerimiz"
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink hover:text-brand"
-            >
-              Tüm hizmetler
-              <ArrowUpRight size={15} />
-            </Link>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal key={s.slug} delay={(i % 6) * 60}>
-              <ServiceCard service={serviceCardData(s)} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* WHATSAPP CTA: Hizmetlerimiz -> Referanslarımız arası */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-        <Reveal>
-          <WhatsappCtaBanner
-            title="Hangi Hizmete İhtiyacınız Olduğundan Emin Değil misiniz?"
-            subtitle="Projenizi anlatın, size en uygun sistemi WhatsApp'tan birlikte belirleyelim."
-            whatsappNumber={site.contact.whatsappNumber}
-            message="Merhaba, projem için hangi hizmete ihtiyacım olduğu konusunda yardım almak istiyorum."
-            buttonLabel="WhatsApp'tan Danışın"
-          />
-        </Reveal>
-      </section>
-
       {/* REFERENCES PREVIEW */}
       <section className="border-y border-line bg-paper-raised">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
@@ -272,6 +150,116 @@ export default async function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ÖDEME / GARANTİ / STANDARTLAR */}
+      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+        <Reveal>
+          <p className="font-mono-data text-[12px] uppercase tracking-[0.16em] text-brand">
+            Güvenle Yatırım Yapın
+          </p>
+          <h2 className="mt-2 max-w-xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Ödeme, garanti ve kalite güvencemiz
+          </h2>
+        </Reveal>
+        <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          {[
+            {
+              icon: CreditCard,
+              title: "Kartla Taksitli Ödeme",
+              text: "Anlaşmalı bankaların kartlarıyla taksitli ödeme yapabilirsiniz; size uygun ödeme planını keşif sonrası birlikte netleştiriyoruz.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Uzun Yıllar Ürün Garantisi",
+              text: "Kullandığımız panel ve invertörler 10+ yıla varan ürün garantisiyle geliyor; garanti süresi marka/modele göre değişebilir.",
+            },
+            {
+              icon: Award,
+              title: "Sertifikalı Ekipman",
+              text: "Panel, invertör ve batarya seçimlerimizde uluslararası kalite ve güvenlik standartlarını gözeten, garantili markaları tercih ediyoruz.",
+            },
+          ].map((item, i) => (
+            <Reveal key={item.title} delay={i * 60}>
+              <div className="h-full rounded-2xl border border-line bg-paper-raised p-6">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand/10 text-brand">
+                  <item.icon size={21} />
+                </span>
+                <h3 className="mt-4 font-display text-[15.5px] font-semibold text-ink">{item.title}</h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-slate">{item.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* E-TİCARET */}
+      <section className="border-y border-line bg-paper-raised">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 py-8 text-center sm:flex-row sm:px-8 sm:text-left">
+          <div>
+            <p className="font-mono-data text-[12px] uppercase tracking-[0.16em] text-brand">
+              Mağaza
+            </p>
+            <h2 className="mt-1.5 font-display text-[19px] font-semibold tracking-tight sm:text-[21px]">
+              Hazır güneş enerjisi paketlerini online inceleyin
+            </h2>
+            <p className="mt-1.5 max-w-xl text-[13.5px] leading-relaxed text-slate">
+              On grid, hibrit, off grid ve öztüketim paketleri; panel, invertör ve batarya. Güncel fiyatlar, kartla 4 taksit ve Türkiye geneli gönderim.
+            </p>
+          </div>
+          <Link
+            href="/magaza"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[14.5px] font-semibold text-paper transition-colors hover:bg-sun hover:text-ink"
+          >
+            Mağazayı Ziyaret Edin
+            <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <Reveal>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono-data text-[12px] uppercase tracking-[0.16em] text-brand">
+                Hizmetlerimiz
+              </p>
+              <h2 className="mt-2 max-w-xl font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+                Villadan tarım arazisine, solar sektörünün her ihtiyacı
+              </h2>
+            </div>
+            <Link
+              href="/hizmetlerimiz"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-ink hover:text-brand"
+            >
+              Tüm hizmetler
+              <ArrowUpRight size={15} />
+            </Link>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Ana sayfada 6 ana hizmet; tamamı "Tüm hizmetler" sayfasında. */}
+          {services.slice(0, 6).map((s, i) => (
+            <Reveal key={s.slug} delay={(i % 6) * 60}>
+              <ServiceCard service={serviceCardData(s)} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      {/* WHATSAPP CTA: ana sayfadaki tek WhatsApp şeridi (Hizmetlerimiz sonrası) */}
+      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
+        <Reveal>
+          <WhatsappCtaBanner
+            title="Hangi Hizmete İhtiyacınız Olduğundan Emin Değil misiniz?"
+            subtitle="Projenizi anlatın, size en uygun sistemi WhatsApp'tan birlikte belirleyelim."
+            whatsappNumber={site.contact.whatsappNumber}
+            message="Merhaba, projem için hangi hizmete ihtiyacım olduğu konusunda yardım almak istiyorum."
+            buttonLabel="WhatsApp'tan Danışın"
+          />
+        </Reveal>
       </section>
 
       {/* VİDEOLAR */}

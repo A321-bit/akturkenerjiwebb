@@ -14,5 +14,5 @@ export function heat(score: number | null): { label: string; color: string } {
   const s = score ?? 0;
   if (s >= 70) return { label: "Sıcak", color: "bg-red-500/10 text-red-600 border-red-500/30" };
   if (s >= 40) return { label: "Ilık", color: "bg-sun/15 text-sun-soft border-sun/40" };
-  return { label: "Soğuk", color: "bg-[#3f74c4]/10 text-[#3f74c4] border-[#3f74c4]/30" };
+  return { label: "Soğuk", color: "bg-[#2a6fc0]/10 text-[#2a6fc0] border-[#2a6fc0]/30" };
 }

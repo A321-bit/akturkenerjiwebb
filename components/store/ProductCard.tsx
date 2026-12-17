@@ -68,7 +68,7 @@ export default function ProductCard({ product, whatsappNumber }: { product: Stor
               trackEvent("click", productHref(product), "store_whatsapp_card");
               trackGa4WhatsappClick();
             }}
-            className="mt-3 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-[14px] font-bold text-white transition-transform hover:scale-[1.02]"
+            className="mt-3 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-4 text-[14px] font-bold text-white transition-transform hover:scale-[1.02]"
           >
             <MessageCircle size={17} fill="currentColor" />
             WhatsApp&apos;tan Sipariş

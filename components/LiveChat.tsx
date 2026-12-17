@@ -187,7 +187,7 @@ export default function LiveChat({ whatsappNumber, pathname }: { whatsappNumber:
           href={whatsappLink(whatsappNumber, `Merhaba, canlı destekten yazıyorum.\n\nSayfa: ${SITE_URL}${pathname}`)}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-[#25D366]/15 px-3 py-1.5 text-[12.5px] font-semibold text-[#128C4A] hover:bg-[#25D366]/25"
+          className="rounded-full bg-whatsapp/15 px-3 py-1.5 text-[12.5px] font-semibold text-[#128C4A] hover:bg-whatsapp/25"
         >
           WhatsApp&apos;tan yazın
         </a>

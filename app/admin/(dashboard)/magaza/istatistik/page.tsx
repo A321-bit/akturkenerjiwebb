@@ -136,7 +136,7 @@ export default async function StoreStatsPage({ searchParams }: { searchParams: P
         <div className="mt-4 flex h-32 items-end gap-1">
           {lastDays.map(({ d, n }) => (
             <div key={d} className="group relative flex flex-1 flex-col items-center justify-end" title={`${d.split("-").reverse().join(".")}: ${n}`}>
-              <div className="w-full rounded-t bg-[#25D366]" style={{ height: `${(n / maxDay) * 100}%`, minHeight: n ? 4 : 1 }} />
+              <div className="w-full rounded-t bg-whatsapp" style={{ height: `${(n / maxDay) * 100}%`, minHeight: n ? 4 : 1 }} />
             </div>
           ))}
         </div>

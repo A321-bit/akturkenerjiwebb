@@ -9,7 +9,7 @@ import type { Proposal, ProposalNumbers } from "@/lib/teklif/proposal";
 // ve bataryalı/bataryasız yıllık karşılaştırma. Değerler tipik gün tahminidir.
 
 const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-const C = { pv: "#d4861f", load: "#3f74c4", grid: "#6b7687", bat: "#2f9e6e" };
+const C = { pv: "#d4861f", load: "#2a6fc0", grid: "#6b7687", bat: "#2f9e6e" };
 const kw = (v: number) => `${v.toLocaleString("tr-TR", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kW`;
 const n0 = (v: number) => Math.round(v).toLocaleString("tr-TR");
 

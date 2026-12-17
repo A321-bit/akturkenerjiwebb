@@ -55,10 +55,10 @@ export default async function ContactPage() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-2xl border border-line bg-paper-raised p-5 transition-colors hover:border-[#25D366]/60"
+            className="flex items-center gap-3 rounded-2xl border border-line bg-paper-raised p-5 transition-colors hover:border-whatsapp/60"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366]/10 text-[#25D366]">
-              <MessageCircle size={20} fill="currentColor" className="text-[#25D366]" />
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-whatsapp/10 text-whatsapp">
+              <MessageCircle size={20} fill="currentColor" className="text-whatsapp" />
             </span>
             <div>
               <p className="text-[14px] font-semibold text-ink">WhatsApp&apos;tan Yazın</p>

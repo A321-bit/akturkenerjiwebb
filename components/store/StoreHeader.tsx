@@ -41,8 +41,9 @@ export default function StoreHeader({
 
   return (
     <header className="sticky top-0 z-50">
-      {/* Üst şerit: telefon ve kurumsal siteye tek geçiş */}
-      <div className="bg-ink text-paper">
+      {/* Üst şerit: telefon ve kurumsal siteye tek geçiş. Mobilde gizli (yapışkan başlık ekranın
+          ~%20'sini kaplıyordu); telefon yüzen düğmede, kurumsal site bağlantısı mobil menüde. */}
+      <div className="hidden bg-ink text-paper sm:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-1.5 text-[12.5px] sm:px-8">
           <a href={phoneHref} className="flex items-center gap-1.5 text-paper/80 hover:text-paper">
             <Phone size={13} /> {phoneDisplay}
@@ -72,7 +73,7 @@ export default function StoreHeader({
       <div className="border-b border-line bg-paper/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-2.5 sm:px-8">
           <Link href="/magaza" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
-            <Image src="/logo.svg" alt="Aktürk Enerji" width={281} height={50} priority className="h-9 w-auto sm:h-10" />
+            <Image src="/logo.svg" alt="Aktürk Enerji" width={281} height={50} priority className="h-10 w-auto sm:h-12 lg:h-10 xl:h-11" />
             <span className="rounded-md bg-sun px-2 py-1 font-mono-data text-[11px] font-bold uppercase tracking-[0.12em] text-ink">
               Mağaza
             </span>
@@ -88,7 +89,7 @@ export default function StoreHeader({
               trackEvent("click", pathname, "store_header_whatsapp");
               trackGa4WhatsappClick();
             }}
-            className="hidden items-center gap-2 rounded-full bg-[#25D366] px-4 py-2.5 text-[13.5px] font-bold text-white transition-transform hover:scale-[1.03] lg:flex"
+            className="hidden items-center gap-2 rounded-full bg-whatsapp px-4 py-2.5 text-[13.5px] font-bold text-white transition-transform hover:scale-[1.03] lg:flex"
           >
             <MessageCircle size={16} fill="currentColor" />
             WhatsApp Sipariş Hattı
@@ -124,11 +125,18 @@ export default function StoreHeader({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-[14.5px] font-bold text-white"
+                className="mt-2 flex items-center justify-center gap-2 rounded-full bg-whatsapp px-4 py-3 text-[14.5px] font-bold text-white"
               >
                 <MessageCircle size={17} fill="currentColor" />
                 WhatsApp Sipariş Hattı
               </a>
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className="mt-1 flex items-center justify-center gap-1 rounded-lg px-2 py-2.5 text-[14px] font-medium text-slate hover:text-ink"
+              >
+                Aktürk Enerji Kurumsal Site <ArrowUpRight size={14} />
+              </Link>
             </nav>
           </div>
         )}

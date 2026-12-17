@@ -318,7 +318,7 @@ export default function AdminPotentialCustomersPage() {
                             href={outreachHref(item)!}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="rounded-lg p-2 text-slate hover:bg-[#25D366]/10 hover:text-[#25D366]"
+                            className="rounded-lg p-2 text-slate hover:bg-whatsapp/10 hover:text-whatsapp"
                             aria-label="WhatsApp'tan ulaş"
                             title="Hazır mesajla WhatsApp'tan ulaş"
                           >

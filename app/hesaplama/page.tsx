@@ -38,7 +38,7 @@ const ARACLAR = [
   {
     href: "/hesaplama/tarimsal-sulama",
     icon: Droplets,
-    renk: "bg-[#3f74c4]/10 text-[#3f74c4]",
+    renk: "bg-[#2a6fc0]/10 text-[#2a6fc0]",
     etiket: "Çiftçi ve üretici",
     baslik: "Güneş enerjili sulama hesaplama",
     aciklama: "Ürününüz, arazi büyüklüğünüz, sulama yönteminiz ve kuyu derinliğinize göre gereken pompa gücünü, panel sistemini ve mazot tasarrufunu hesaplayın.",

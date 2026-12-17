@@ -138,7 +138,7 @@ export default function OffGridCalculator({ packages, whatsappNumber }: { packag
             href={whatsappLink(whatsappNumber, message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[15px] font-bold text-white transition-transform hover:scale-[1.02] sm:w-fit sm:px-8"
+            className="mt-6 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-5 text-[15px] font-bold text-white transition-transform hover:scale-[1.02] sm:w-fit sm:px-8"
           >
             <MessageCircle size={18} fill="currentColor" />
             WhatsApp mesajı açılmadıysa buraya dokunun
@@ -257,7 +257,7 @@ export default function OffGridCalculator({ packages, whatsappNumber }: { packag
         <button
           type="button"
           onClick={submit}
-          className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 text-[16px] font-bold text-white transition-transform hover:scale-[1.01]"
+          className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 text-[16px] font-bold text-white transition-transform hover:scale-[1.01]"
         >
           {sending ? <Loader2 size={18} className="animate-spin" /> : <MessageCircle size={19} fill="currentColor" />}
           Paketimi hesapla ve WhatsApp&apos;tan gönder

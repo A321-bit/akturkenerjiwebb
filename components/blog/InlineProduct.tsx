@@ -74,7 +74,7 @@ export default function InlineProduct({ product, whatsappNumber }: { product: St
                   trackEvent("click", href, "store_whatsapp_blog");
                   trackGa4WhatsappClick();
                 }}
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-[#25D366] px-4 text-[13.5px] font-bold text-white"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full bg-whatsapp px-4 text-[13.5px] font-bold text-white"
               >
                 <MessageCircle size={15} fill="currentColor" /> WhatsApp
               </a>
